@@ -1,40 +1,81 @@
-def student_registration(list):
-    amount_of_students = int(input("How many students: "))
+def add_product(array):
+    product_name = input("Product name to add: ")
 
-    for i in range(amount_of_students):
-        student_name = input("Student name: ")
-
-        list.append(student_name)
-
-    print(f"\nStudents: {list}")
+    array.append(product_name)
     return
 
+def clear_inventory(array):
+    print(f"Inventory: {array}")
 
-def clear_list(list):
-    print(f"Students: {list}")
+    input_choice = input("Do you want to clear inventory? (yes / no): ").lower()
     
-    while True:
-        choice = input("Do you want to clear the student list? (yes / no) : ").lower()
+    if input_choice == "yes":
+        array.clear()
+        print("Inventory has been cleared.\n")
+        return
 
-        if choice == "yes":
-            print(f"Students: {list}")
-            list.clear()
-            return
+    elif input_choice == "no":
+        return
 
-        elif choice == "no":
-            return
+    print("Enter a valid choice.")
+    return
 
-        print("Enter a valid choice.")
+def inventory_backup(array):
+    backup_list = array.copy()
+    print(f"New backup list: {backup_list}\n")
+    return backup_list
 
+
+def display_inventory(array, backup_list):
+    print("===== Inventory =====")
+    print(f"Main list: {array}")
+    print(f"Backup list: {backup_list}")
+    return
+
+    
 
 def main() -> None:
-    inventory = ["Sword", "Shield", "Potion"]
+    inventory = []
+    backup = []
 
-    backup = inventory.copy()
+    while True:
+        print("======= Inventory Management System =======\n")
 
-    inventory.append("Bob")
+        print("1. Add product")
+        print("2. Clear inventory")
+        print("3. Create inventory backup")
+        print("4. Count product occurences")
+        print("5. Import products")
+        print("6. Search for product")
+        print("7. Insert product at position")
+        print("8. Remove product by position")
+        print("9. Remove product by name")
+        print("10. Reverse inventory")
+        print("11. Sort inventory")
+        print("12. Display inventory")
+        print("0. Exit")
+        
+        print("\n")
 
-    print(inventory)
-    print(backup)
+        input_option = int(input("Select an option: "))
+
+        if input_option == 0:
+            break
+        
+        elif input_option == 1:
+            add_product(inventory)
+
+        elif input_option == 2:
+            clear_inventory(inventory)
+
+        elif input_option == 3:
+            backup = inventory_backup(inventory)
+
+        elif input_option == 12:
+            display_inventory(inventory, backup)
+
+
+    print("Bye")
+    return
 
 main()
