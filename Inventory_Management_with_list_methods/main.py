@@ -4,6 +4,7 @@ def add_product(array):
     array.append(product_name)
     return
 
+
 def clear_inventory(array):
     print(f"Inventory: {array}")
 
@@ -20,9 +21,11 @@ def clear_inventory(array):
     print("Enter a valid choice.")
     return
 
+
 def inventory_backup(array):
     backup_list = array.copy()
     print(f"New backup list: {backup_list}\n")
+
     return backup_list
 
 
@@ -30,7 +33,9 @@ def display_inventory(array, backup_list):
     print("===== Inventory =====")
     print(f"Main list: {array}")
     print(f"Backup list: {backup_list}")
+
     return
+
 
 def count_product(array):
     product_name = input("Enter name of product to count: ").lower()
@@ -51,7 +56,31 @@ def count_product(array):
         print("Product not found.")
         return
             
+
+def import_products(array):
+
+    while True:
+        try:
+            new_products = []
+            product_quantity = int(input("How many products to add? : "))
+
+            if product_quantity <= 0:
+                print("Please enter a positive number.}")
+                continue
+
+            for _ in range(product_quantity):
+                product_name = input("Enter product name: ")
+                new_products.append(product_name)
+
+            array.extend(new_products)
+            print(f"Added {new_products} to the inventory!")
+            break
+
+        except ValueError:
+            print("Enter a valid number.")
     
+    return
+
 
 def main() -> None:
     inventory = []
@@ -92,6 +121,9 @@ def main() -> None:
 
         elif input_option == 4:
             count_product(inventory)
+
+        elif input_option == 5:
+            import_products(inventory)
 
         elif input_option == 12:
             display_inventory(inventory, backup)
