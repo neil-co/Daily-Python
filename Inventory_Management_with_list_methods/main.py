@@ -32,6 +32,25 @@ def display_inventory(array, backup_list):
     print(f"Backup list: {backup_list}")
     return
 
+def count_product(array):
+    product_name = input("Enter name of product to count: ").lower()
+    
+    found_product = False
+
+    for product in array:
+        if product_name == product.lower():
+            found_product = True
+            break
+    
+    if found_product:
+        product_count = array.count(product_name)
+        print(f"{product_name.capitalize()} quantity: {product_count}")
+        return
+    
+    else:
+        print("Product not found.")
+        return
+            
     
 
 def main() -> None:
@@ -70,6 +89,9 @@ def main() -> None:
 
         elif input_option == 3:
             backup = inventory_backup(inventory)
+
+        elif input_option == 4:
+            count_product(inventory)
 
         elif input_option == 12:
             display_inventory(inventory, backup)
