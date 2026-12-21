@@ -55,4 +55,19 @@ def rotate_numbers() -> None:
         #pass
 
 
-rotate_numbers()
+def modulo_operand() -> None:
+    # % operator returns remainder after division
+
+    # print(17 % 5) -> 5 fits into 15 three times, leaving a remainder of [ 2 ]
+    # 10 % 3 = 1
+    # 12 % 4 = 0
+    # 19 % 5 = 4
+
+    #When working with positive integers, x % n always produces a number between 0 and n - 1
+
+    numbers = [10,20,30,40,50]
+
+    for i in range(12):
+        print(numbers[i % len(numbers)])
+
+modulo_operand()
